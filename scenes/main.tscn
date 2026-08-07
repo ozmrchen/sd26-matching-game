@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://cvxdgg3rj6dxs"]
+
+[ext_resource type="Script" uid="uid://cuesbr5wy60t8" path="res://scripts/game.gd" id="1_sugp2"]
+[ext_resource type="Script" uid="uid://qcxi53wkf04b" path="res://scripts/board.gd" id="2_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cr61g667d1mn6" path="res://scenes/card.tscn" id="3_tbgi4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
+bg_color = Color(0, 0.31764707, 1, 1)
+
+[node name="Game" type="Control" unique_id=1393163688]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sugp2")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2015149991]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.4685716, 0.6107135, 0.2332179, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1904220868]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Columns" type="HBoxContainer" parent="Margin" unique_id=1326016366]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="BoardArea" type="CenterContainer" parent="Margin/Columns" unique_id=1346844776]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Board" type="GridContainer" parent="Margin/Columns/BoardArea" unique_id=1491581685]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 4
+script = ExtResource("2_jyhfs")
+card_scene = ExtResource("3_tbgi4")
+
+[node name="SidePanel" type="VBoxContainer" parent="Margin/Columns" unique_id=633149458]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 18
+
+[node name="ScoreLabel" type="Label" parent="Margin/Columns/SidePanel" unique_id=765356399]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Score: 0"
+
+[node name="TurnsLabel" type="Label" parent="Margin/Columns/SidePanel" unique_id=710456520]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Turns Taken: 0"
+
+[node name="MessageLabel" type="Label" parent="Margin/Columns/SidePanel" unique_id=2059294111]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 3
+
+[node name="RestartButton" type="Button" parent="Margin/Columns/SidePanel" unique_id=1719996319]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_sugp2")
+text = "New Game"

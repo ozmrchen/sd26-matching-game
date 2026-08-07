@@ -13,32 +13,32 @@ signal card_flipped(card: Card)
 
 ## Replace the board with a fresh set of cards.
 func build(deck: Array, column_count: int) -> void:
-	columns = maxi(1, column_count)
-	clear()
+    columns = maxi(1, column_count)
+    clear()
 
-	for entry in deck:
-		var card: Card = card_scene.instantiate()
-		card.custom_minimum_size = card_size
-		# add_child() first so the card's @onready variables exist,
-		# then fill in what it should show.
-		add_child(card)
-		card.setup(entry["pair"], entry["text"], entry["image"])
-		card.flipped.connect(_on_card_flipped)
+    for entry in deck:
+        var card: Card = card_scene.instantiate()
+        card.custom_minimum_size = card_size
+        # add_child() first so the card's @onready variables exist,
+        # then fill in what it should show.
+        add_child(card)
+        card.setup(entry["pair"], entry["text"], entry["image"])
+        card.flipped.connect(_on_card_flipped)
 
 
 func clear() -> void:
-	for child in get_children():
-		child.queue_free()
-		remove_child(child)
+    for child in get_children():
+        child.queue_free()
+        remove_child(child)
 
 
 func cards() -> Array[Card]:
-	var found: Array[Card] = []
-	for child in get_children():
-		if child is Card:
-			found.append(child)
-	return found
+    var found: Array[Card] = []
+    for child in get_children():
+        if child is Card:
+            found.append(child)
+    return found
 
 
 func _on_card_flipped(card: Card) -> void:
-	card_flipped.emit(card)
+    card_flipped.emit(card)

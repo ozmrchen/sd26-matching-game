@@ -1,3 +1,19 @@
 [remap]
 
-importer="keep"
+importer="csv_translation"
+type="Translation"
+uid="uid://dq34ftl1a3wai"
+
+[deps]
+
+files=["res://decks/spanish.text.translation", "res://decks/spanish.en.translation"]
+
+source_file="res://decks/spanish.csv"
+dest_files=["res://decks/spanish.text.translation", "res://decks/spanish.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

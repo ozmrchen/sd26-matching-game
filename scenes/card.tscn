@@ -1,6 +1,6 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://cr61g667d1mn6"]
 
-[ext_resource type="Script" path="res://scripts/card.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://dw4or4f65edw5" path="res://scripts/card.gd" id="1_card"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_face"]
 bg_color = Color(1, 1, 1, 1)
@@ -9,13 +9,6 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.847, 0.871, 0.918, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back"]
-bg_color = Color(0.31, 0.471, 0.859, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -33,18 +26,28 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[node name="Card" type="Button"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back"]
+bg_color = Color(0.8039216, 0.9137255, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d81rb"]
+bg_color = Color(1, 0.6392157, 1, 1)
+
+[node name="Card" type="Button" unique_id=1086795649]
 custom_minimum_size = Vector2(150, 140)
 offset_right = 150.0
 offset_bottom = 140.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_face")
-theme_override_styles/hover = SubResource("StyleBoxFlat_face")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_face")
-theme_override_styles/focus = SubResource("StyleBoxFlat_face")
+theme_override_styles/hover = SubResource("StyleBoxFlat_face")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_matched")
+theme_override_styles/focus = SubResource("StyleBoxFlat_face")
 script = ExtResource("1_card")
 
-[node name="Face" type="VBoxContainer" parent="."]
+[node name="Face" type="VBoxContainer" parent="." unique_id=1517721639]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -54,22 +57,21 @@ grow_vertical = 2
 mouse_filter = 2
 alignment = 1
 
-[node name="Picture" type="TextureRect" parent="Face"]
+[node name="Picture" type="TextureRect" parent="Face" unique_id=1110538508]
 custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Word" type="Label" parent="Face"]
+[node name="Word" type="Label" parent="Face" unique_id=1398498104]
 layout_mode = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.075, 0.086, 0.122, 1)
 theme_override_font_sizes/font_size = 30
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Back" type="Panel" parent="."]
+[node name="Back" type="Panel" parent="." unique_id=184618058]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -79,7 +81,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_back")
 
-[node name="Mark" type="Panel" parent="Back"]
+[node name="Mark" type="Panel" parent="Back" unique_id=1029977978]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -93,3 +95,4 @@ offset_bottom = 26.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d81rb")
