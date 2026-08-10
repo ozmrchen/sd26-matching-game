@@ -9,6 +9,10 @@
   evidence — keep it yours.
 - FB convention: **REJECTED** · **WEAK** · **MISLABEL** · **PROVISIONAL** (correct
   reading of code that isn't yours yet — see below) · **note** · **opportunity**.
+- **A `✓` at the end of a label line means the label is a correct reading of that
+  code** — with the PROVISIONAL rule below still applying wherever the code is the
+  course's, which is currently everywhere. Every claimed label is marked one way or
+  the other: ✓ or an adjacent `FB[...]`.
 - Line numbers refer to `main` as you submitted it.
 
 ## What is being graded — and the one thing that decides your result

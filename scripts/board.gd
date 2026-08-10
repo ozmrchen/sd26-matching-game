@@ -16,7 +16,7 @@ func build(deck: Array, column_count: int) -> void:
     columns = maxi(1, column_count)
     clear()
 
-    for entry in deck: # C632a
+    for entry in deck: # C632a  ✓
         var card: Card = card_scene.instantiate()
         card.custom_minimum_size = card_size
         # add_child() first so the card's @onready variables exist,

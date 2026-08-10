@@ -32,7 +32,7 @@ static func load_csv(path: String) -> Array: # C645a CSV
         push_error("Deck file not found: %s" % path)
         return cards
 
-    var file := FileAccess.open(path, FileAccess.READ) # C644a FileAccess
+    var file := FileAccess.open(path, FileAccess.READ) # C644a FileAccess  ✓
     if file == null:
         push_error("Could not open %s (error %d)" % [path, FileAccess.get_open_error()])
         return cards
@@ -51,7 +51,7 @@ static func load_csv(path: String) -> Array: # C645a CSV
         var pair := row[0].strip_edges()
         if pair == "" or pair.begins_with("#"):
             continue
-        cards.append({ # C636a Dictionary
+        cards.append({ # C636a Dictionary  ✓
             "pair": pair,
             "text": row[1].strip_edges(),
             "image": row[2].strip_edges() if row.size() > 2 else "",
