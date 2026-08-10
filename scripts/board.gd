@@ -16,13 +16,13 @@ func build(deck: Array, column_count: int) -> void:
     columns = maxi(1, column_count)
     clear()
 
-    for entry in deck:
+    for entry in deck: # C632a
         var card: Card = card_scene.instantiate()
         card.custom_minimum_size = card_size
         # add_child() first so the card's @onready variables exist,
         # then fill in what it should show.
         add_child(card)
-        card.setup(entry["pair"], entry["text"], entry["image"])
+        card.setup(entry["pair"], entry["text"], entry["image"]) # C636a ["pair", "text", "image"]
         card.flipped.connect(_on_card_flipped)
 
 

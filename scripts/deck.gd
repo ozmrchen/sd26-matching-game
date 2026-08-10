@@ -18,14 +18,14 @@ extends RefCounted
 
 ## Read every card row from a CSV file. Returns an array of dictionaries with
 ## the keys "pair", "text" and "image".
-static func load_csv(path: String) -> Array:
-    var cards: Array = []
+static func load_csv(path: String) -> Array: # C645a CSV
+    var cards: Array = [] # C638a Array
 
     if not FileAccess.file_exists(path):
         push_error("Deck file not found: %s" % path)
         return cards
 
-    var file := FileAccess.open(path, FileAccess.READ)
+    var file := FileAccess.open(path, FileAccess.READ) # C644a FileAccess
     if file == null:
         push_error("Could not open %s (error %d)" % [path, FileAccess.get_open_error()])
         return cards
@@ -44,7 +44,7 @@ static func load_csv(path: String) -> Array:
         var pair := row[0].strip_edges()
         if pair == "" or pair.begins_with("#"):
             continue
-        cards.append({
+        cards.append({ # C636a Dictionary
             "pair": pair,
             "text": row[1].strip_edges(),
             "image": row[2].strip_edges() if row.size() > 2 else "",

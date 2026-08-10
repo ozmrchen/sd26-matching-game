@@ -1,5 +1,6 @@
-res://decks/spanish.text.translation
-res://decks/spanish.en.translation
+res://scripts/board.gd
+res://scripts/card.gd
+res://scripts/deck.gd
+res://scripts/game.gd
 res://scenes/home.gd
-res://scenes/main.tscn
-res://scenes/Home.tscn
+res://scenes/card.tscn

@@ -1,11 +1,11 @@
-extends Control
+extends Control # C611a
 # My game
 ## The rules. Holds the score, decides whether two flipped cards match, and
 ## flips them back when they do not.
 
 @export_file("*.csv") var deck_path := "res://decks/spanish.csv"
-@export var rows := 4
-@export var columns := 4
+@export var rows := 4 # C614a 0
+@export var columns := 4 # C631a
 ## How long a mismatched pair stays visible, in seconds.
 @export var flip_back_delay := 1.2
 
@@ -13,39 +13,39 @@ var score := 0
 var turns := 0
 var pairs_to_find := 0
 
-var first_card: Card = null
+var first_card: Card = null # C634a Card
 var second_card: Card = null
 ## True while a mismatched pair is being shown, so extra clicks are ignored.
-var is_busy := false
+var is_busy := false  # C615a false
 
-@onready var board: Board = %Board
-@onready var score_label: Label = %ScoreLabel
+@onready var board: Board = %Board  # C651a Board
+@onready var score_label: Label = %ScoreLabel  # C627a Label
 @onready var turns_label: Label = %TurnsLabel
 @onready var message_label: Label = %MessageLabel
 
 
-func _ready() -> void:
+func _ready() -> void:  # C641a _ready()
     board.card_flipped.connect(_on_card_flipped)
-    %RestartButton.pressed.connect(start_new_game)
-    start_new_game()
+    %RestartButton.pressed.connect(start_new_game) # C633a %RestartButton
+    start_new_game() # C625a
 
 
 func start_new_game() -> void:
-    score = 0
+    score = 0 # C614a
     turns = 0
     first_card = null
     second_card = null
     is_busy = false
     message_label.text = ""
 
-    var total_cards := rows * columns
-    if total_cards % 2 != 0:
+    var total_cards := rows * columns # C621a
+    if total_cards % 2 != 0: # C624a % / !=
         push_error("A %dx%d board has %d squares, which cannot be filled with pairs"
-            % [rows, columns, total_cards])
+            % [rows, columns, total_cards]) # C635a [rows, columns, total_cards]
         return
 
-    pairs_to_find = total_cards / 2
-    var all_cards := Deck.load_csv(deck_path)
+    pairs_to_find = total_cards / 2 # C612a /
+    var all_cards := Deck.load_csv(deck_path) # C644a CSV
     var deck := Deck.build(all_cards, pairs_to_find)
     pairs_to_find = deck.size() / 2
 
@@ -54,13 +54,13 @@ func start_new_game() -> void:
 
 
 func _on_card_flipped(card: Card) -> void:
-    if is_busy or card.is_face_up or card.is_matched:
+    if is_busy or card.is_face_up or card.is_matched: # C623a or
         return
 
     card.flip_up()
 
-    if first_card == null:
-        first_card = card
+    if first_card == null: # C626a if
+        first_card = card # C652a card
         return
 
     second_card = card
@@ -100,8 +100,8 @@ func _clear_selection() -> void:
 
 
 func _check_for_win() -> void:
-    if pairs_to_find > 0 and score >= pairs_to_find:
-        message_label.text = "All pairs found in %d turns!" % turns
+    if pairs_to_find > 0 and score >= pairs_to_find: # C626a if
+        message_label.text = "All pairs found in %d turns!" % turns # C613a "All pairs found in %d turns!"
 
 
 func update_labels() -> void:
