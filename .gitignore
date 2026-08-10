@@ -1,0 +1,16 @@
+# Godot import cache — regenerated the first time you open the project
+.godot/
+.import/
+
+# Exported builds — regenerate with Project ▸ Export, don't commit them
+builds/
+/build/
+export_presets.cfg
+*.wasm
+*.pck
+
+# Android build template — regenerate with Project ▸ Install Android Build Template
+/android/
+
+# macOS
+.DS_Store
