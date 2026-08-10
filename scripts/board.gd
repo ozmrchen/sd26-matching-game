@@ -23,6 +23,9 @@ func build(deck: Array, column_count: int) -> void:
         # then fill in what it should show.
         add_child(card)
         card.setup(entry["pair"], entry["text"], entry["image"]) # C636a ["pair", "text", "image"]
+# FB[C636a] NOTE - correct reading, but you claimed C636 in deck.gd:47 already.
+#   One code, one best site: the dictionary is BUILT in deck.gd; here it is
+#   only read. Keep the deck.gd claim.
         card.flipped.connect(_on_card_flipped)
 
 

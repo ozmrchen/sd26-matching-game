@@ -19,7 +19,14 @@ extends RefCounted
 ## Read every card row from a CSV file. Returns an array of dictionaries with
 ## the keys "pair", "text" and "image".
 static func load_csv(path: String) -> Array: # C645a CSV
+# FB[C645a] REJECTED - C645 requires a written WHY in internal documentation
+#   ('describes why the selected data sources were used'). A one-token 'CSV' is
+#   not a why - and the ## docs above are course-authored. Write your own why:
+#   what does CSV give this game that hard-coded arrays would not?
     var cards: Array = [] # C638a Array
+# FB[C638a] REJECTED - same rule: C638 is a documented why for the structure
+#   choice, not a label saying 'Array'. One sentence on why an array of
+#   dictionaries (and not e.g. two parallel arrays) earns it.
 
     if not FileAccess.file_exists(path):
         push_error("Deck file not found: %s" % path)

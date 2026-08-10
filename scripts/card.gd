@@ -1,5 +1,9 @@
 class_name Card
 extends Button # C656a
+# FB[C656a] PROVISIONAL - unlike a plain `extends Control`, Card IS-A Button is
+#   a real design use of inheritance (a widget that overrides behaviour). But it
+#   is the course's design, in unmodified course code. Be ready to explain WHY
+#   Card extends Button rather than owning one - and it becomes defensible.
 
 ## A single card. It knows which pair it belongs to, shows a word and/or a
 ## picture, and can be face up or face down. It does NOT decide whether two
@@ -12,6 +16,11 @@ signal flipped(card: Card)
 ## completely different things - a word and a picture, or a word and its
 ## translation - because matching compares this id, not what is on screen.
 var pair_id := "" # C654a
+# FB[C654a] MISLABEL - pair_id is a public var; labelling it 'encapsulation' is
+#   the opposite of what it shows. The genuine encapsulation story is 10 lines
+#   down: _ready() converts Button's `pressed` into the Card's own `flipped`
+#   signal so 'the Game does not need to know a Card is a Button'. Move the
+#   label there - and note that sentence is course documentation, not yours.
 
 var is_face_up := false
 var is_matched := false
@@ -31,12 +40,18 @@ func _ready() -> void:
 ## Fill in what this card shows. Call this AFTER add_child(), because the
 ## @onready variables above are not ready until the node enters the tree.
 func setup(id: String, text: String, image_path: String) -> void: # C653a
+# FB[C653a] WEAK - setup() is initialisation, not abstraction. The abstraction
+#   in this file is the same signal indirection as above: callers deal with
+#   'a card was flipped', never with buttons. One claim, one strong site.
     pair_id = id
 
     word_label.text = text
     word_label.visible = text != ""
 
     var has_image := image_path != "" and ResourceLoader.exists(image_path) # C657a
+# FB[C657a] REJECTED - C657 is a whole-solution claim ('uses a RANGE of data
+#   types, structures and sources') - it cannot sit on one boolean expression.
+#   It becomes available when your solution spans several of each, explained.
     if has_image:
         picture.texture = load(image_path)
     picture.visible = has_image
