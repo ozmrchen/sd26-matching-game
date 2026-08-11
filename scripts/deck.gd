@@ -1,7 +1,7 @@
 class_name Deck
 extends RefCounted
 
-# C742a
+# C744a
 # Loads card data from a CSV file and returns the valid card records
 # as an Array. The function checks that the file exists, can be opened,
 # and contains the expected CSV structure.

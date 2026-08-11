@@ -20,9 +20,6 @@ var is_busy := false  # C615a false
 
 
 func _ready() -> void:  # C641a _ready()
-    # C742
-    # Initialises the game by connecting the card-flipped and restart
-    # button signals, then starts a new game.
     board.card_flipped.connect(_on_card_flipped)
     %RestartButton.pressed.connect(start_new_game) # C633a %RestartButton
     start_new_game() # C625a
