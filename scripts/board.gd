@@ -13,13 +13,13 @@ func build(deck: Array, column_count: int) -> void:
 # Iterates through every deck entry and creates a corresponding
 # card object for the game board.
     for entry in deck: # C632a
-        var card: Card = card_scene.instantiate()
+        var card: Card = card_scene.instantiate() #C652a
         card.custom_minimum_size = card_size
         add_child(card)
         # C743
         # Passes the pair identifier, text and image data from the deck
         # record into the card object.
-        card.setup(entry["pair"], entry["text"], entry["image"]) # C636a ["pair", "text", "image"]
+        card.setup(entry["pair"], entry["text"], entry["image"])
         card.flipped.connect(_on_card_flipped)
 
 

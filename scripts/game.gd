@@ -1,6 +1,6 @@
 extends Control # C611a # C741a\
 
-const DEFAULT_FLIP_DELAY := 1.2 # C622
+const DEFAULT_FLIP_DELAY := 1.2 # C622a
 
 @export_file("*.csv") var deck_path := "res://decks/chinese.csv" # C721a
 @export var rows := 4 # C614a 0
@@ -8,7 +8,7 @@ const DEFAULT_FLIP_DELAY := 1.2 # C622
 @export var flip_back_delay := 1.2
 
 ## Integer is appropriate because score is counted using whole numbers.
-var score: int = 0 # C634
+var score: int = 0 #C634c
 var turns := 0 # C631c
 var pairs_to_find := 0
 
@@ -62,7 +62,7 @@ func _on_card_flipped(card: Card) -> void:
     card.flip_up()
 
     if first_card == null: # C626a if
-        first_card = card # C652a card
+        first_card = card
         return
 
     second_card = card

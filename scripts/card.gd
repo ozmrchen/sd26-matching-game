@@ -3,7 +3,7 @@ extends Button # C656a
 
 signal flipped(card: Card)
 
-var pair_id := "" # C654a
+var pair_id := ""
 
 var is_face_up := false # C721a
 var is_matched := false
@@ -13,18 +13,18 @@ var is_matched := false
 @onready var back: Panel = $Back
 
 
-func _ready() -> void:
+func _ready() -> void: # C654a
     pressed.connect(_on_pressed)
     flip_down()
 
 
-func setup(id: String, text: String, image_path: String) -> void: # C653a
+func setup(id: String, text: String, image_path: String) -> void:
     pair_id = id
 
     word_label.text = text
     word_label.visible = text != ""
 
-    var has_image := image_path != "" and ResourceLoader.exists(image_path) # C657a
+    var has_image := image_path != "" and ResourceLoader.exists(image_path)
     if has_image:
         picture.texture = load(image_path)
     picture.visible = has_image

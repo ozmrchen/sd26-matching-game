@@ -9,7 +9,11 @@ extends RefCounted
 
 ## The CSV is used as an external data source so card content can be changed without modifying the game logic. # C645a
 static func load_csv(path: String) -> Array: # C741a
+    # C645a ## CSV is used because the teacher can add, remove or change vocabulary without changing the game's code. 
+    # CSV has rows and in each row has fields.
     var cards: Array = [] # C638a Array
+    ## An array of dictionaries is used so each card's pair, text and image data stays together,
+    ## avoiding the need to maintain separate parallel arrays.
 # C723a
 # Checks whether the specified CSV file exists before attempting
 # to open and read the file.
