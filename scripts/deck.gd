@@ -1,11 +1,14 @@
+## The solution uses integers, strings, booleans, arrays, dictionaries and Card objects.
+## Card information is loaded from an external CSV data source. # C657a
 class_name Deck
 extends RefCounted
 
-# C744a
-# Loads card data from a CSV file and returns the valid card records
-# as an Array. The function checks that the file exists, can be opened,
-# and contains the expected CSV structure.
-static func load_csv(path: String) -> Array: # C645a CSV  # C741a
+## Integers are used for quantities such as pair counts, strings store card text and IDs,
+## booleans store card states, arrays store collections of cards, dictionaries store related
+## card information, and the CSV provides editable external card data. # C658a
+
+## The CSV is used as an external data source so card content can be changed without modifying the game logic. # C645a
+static func load_csv(path: String) -> Array: # C741a
     var cards: Array = [] # C638a Array
 # C723a
 # Checks whether the specified CSV file exists before attempting

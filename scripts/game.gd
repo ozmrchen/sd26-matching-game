@@ -1,12 +1,15 @@
-extends Control # C611a # C741a
+extends Control # C611a # C741a\
 
-@export_file("*.csv") var deck_path := "res://decks/spanish.csv" # C721a
+const DEFAULT_FLIP_DELAY := 1.2 # C622
+
+@export_file("*.csv") var deck_path := "res://decks/chinese.csv" # C721a
 @export var rows := 4 # C614a 0
 @export var columns := 4 # C631a
 @export var flip_back_delay := 1.2
 
-var score := 0 # C631c
-var turns := 0
+## Integer is appropriate because score is counted using whole numbers.
+var score: int = 0 # C634
+var turns := 0 # C631c
 var pairs_to_find := 0
 
 var first_card: Card = null # C634a Card
@@ -33,7 +36,8 @@ func start_new_game() -> void:
     is_busy = false
     message_label.text = ""
 
-    var total_cards := rows * columns # C621a
+    ## Integer is appropriate because the number of cards must always be a whole number.
+    var total_cards := rows * columns # C628a
     if total_cards % 2 != 0: # C624a % / !=
         push_error("A %dx%d board has %d squares, which cannot be filled with pairs"
             % [rows, columns, total_cards]) # C635a [rows, columns, total_cards]
@@ -44,7 +48,7 @@ func start_new_game() -> void:
     # Loads the available card data from the selected CSV file and creates
     # a deck containing the number of pairs required for the current board.
     var all_cards := Deck.load_csv(deck_path) # C644a CSV
-    var deck := Deck.build(all_cards, pairs_to_find)
+    var deck := Deck.build(all_cards, pairs_to_find) #621a var deck
     pairs_to_find = deck.size() / 2
 
     board.build(deck, columns)
