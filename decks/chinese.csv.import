@@ -8,7 +8,7 @@ uid="uid://dq34ftl1a3wai"
 
 files=["res://decks/spanish.text.translation", "res://decks/spanish.en.translation"]
 
-source_file="res://decks/spanish.csv"
+source_file="res://decks/chinese.csv"
 dest_files=["res://decks/spanish.text.translation", "res://decks/spanish.en.translation"]
 
 [params]

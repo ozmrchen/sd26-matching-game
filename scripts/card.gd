@@ -1,35 +1,23 @@
-class_name Card
+class_name Card # C741a
 extends Button # C656a
 
-## A single card. It knows which pair it belongs to, shows a word and/or a
-## picture, and can be face up or face down. It does NOT decide whether two
-## cards match - that is the Game's job. The card only reports being clicked.
-
-## Emitted when the player clicks this card while it is face down.
 signal flipped(card: Card)
 
-## Cards with the same pair_id match each other. Two cards in a pair can show
-## completely different things - a word and a picture, or a word and its
-## translation - because matching compares this id, not what is on screen.
 var pair_id := "" # C654a
 
-var is_face_up := false
+var is_face_up := false # C721a
 var is_matched := false
 
-@onready var word_label: Label = $Face/Word
+@onready var word_label: Label = $Face/Word # C731a
 @onready var picture: TextureRect = $Face/Picture
 @onready var back: Panel = $Back
 
 
 func _ready() -> void:
-    # Button already emits "pressed" for us; we turn that into our own signal
-    # so the Game does not need to know a Card is a Button.
     pressed.connect(_on_pressed)
     flip_down()
 
 
-## Fill in what this card shows. Call this AFTER add_child(), because the
-## @onready variables above are not ready until the node enters the tree.
 func setup(id: String, text: String, image_path: String) -> void: # C653a
     pair_id = id
 
@@ -52,7 +40,6 @@ func flip_down() -> void:
     back.show()
 
 
-## Matched cards stay face up and stop responding to clicks.
 func mark_matched() -> void:
     is_matched = true
     disabled = true

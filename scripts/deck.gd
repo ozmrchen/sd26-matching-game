@@ -1,26 +1,15 @@
 class_name Deck
 extends RefCounted
 
-## Loads card definitions from a CSV file and turns them into a shuffled deck.
-##
-## The CSV has one row per card face and a header row:
-##
-##     pair,text,image
-##     dog,perro,
-##     dog,dog,
-##     sun,sol,
-##     sun,,res://art/sun.svg
-##
-## Rows sharing a "pair" value match each other, so a pair can be word/word,
-## word/picture, or picture/picture. "text" and "image" may both be filled in
-## to show a word underneath a picture.
-
-
-## Read every card row from a CSV file. Returns an array of dictionaries with
-## the keys "pair", "text" and "image".
-static func load_csv(path: String) -> Array: # C645a CSV
+# C742a
+# Loads card data from a CSV file and returns the valid card records
+# as an Array. The function checks that the file exists, can be opened,
+# and contains the expected CSV structure.
+static func load_csv(path: String) -> Array: # C645a CSV  # C741a
     var cards: Array = [] # C638a Array
-
+# C723a
+# Checks whether the specified CSV file exists before attempting
+# to open and read the file.
     if not FileAccess.file_exists(path):
         push_error("Deck file not found: %s" % path)
         return cards
@@ -30,18 +19,24 @@ static func load_csv(path: String) -> Array: # C645a CSV
         push_error("Could not open %s (error %d)" % [path, FileAccess.get_open_error()])
         return cards
 
-    # get_csv_line() understands quoted fields, so a card can contain a comma:
-    #   maths,"2, 4, 6, 8",
+
     var header := file.get_csv_line()
     if header.size() < 2:
         push_error("%s does not look like a deck file (expected a pair,text,image header)" % path)
         return cards
-
+# C741a
+    # Repeatedly reads CSV rows until all available card data has been processed.
     while not file.eof_reached():
         var row := file.get_csv_line()
+        # C743a
+        # The row data is checked before its values are accessed so that
+        # incomplete rows do not create invalid card records.
         if row.size() < 2:
             continue
         var pair := row[0].strip_edges()
+        # C723a
+        # Checks that the pair value exists and is not a comment before
+        # adding the card data to the cards collection.
         if pair == "" or pair.begins_with("#"):
             continue
         cards.append({ # C636a Dictionary
@@ -53,8 +48,6 @@ static func load_csv(path: String) -> Array: # C645a CSV
     return cards
 
 
-## Group the cards by pair, pick enough pairs to fill the board, and shuffle.
-## A pair with only one row is used twice, giving two identical cards.
 static func build(cards: Array, pairs_needed: int) -> Array:
     var groups := {}
     for card in cards:
@@ -64,6 +57,9 @@ static func build(cards: Array, pairs_needed: int) -> Array:
         groups[key].append(card)
 
     var keys := groups.keys()
+    # C744a
+    # The shuffle operation randomises the order of available pair keys
+    # so that different pairs can be selected for each game.
     keys.shuffle()
 
     if keys.size() < pairs_needed:

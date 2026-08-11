@@ -1,30 +1,28 @@
-extends Control # C611a
-# My game
-## The rules. Holds the score, decides whether two flipped cards match, and
-## flips them back when they do not.
+extends Control # C611a # C741a
 
-@export_file("*.csv") var deck_path := "res://decks/spanish.csv"
+@export_file("*.csv") var deck_path := "res://decks/spanish.csv" # C721a
 @export var rows := 4 # C614a 0
 @export var columns := 4 # C631a
-## How long a mismatched pair stays visible, in seconds.
 @export var flip_back_delay := 1.2
 
-var score := 0
+var score := 0 # C631c
 var turns := 0
 var pairs_to_find := 0
 
 var first_card: Card = null # C634a Card
 var second_card: Card = null
-## True while a mismatched pair is being shown, so extra clicks are ignored.
 var is_busy := false  # C615a false
 
 @onready var board: Board = %Board  # C651a Board
 @onready var score_label: Label = %ScoreLabel  # C627a Label
-@onready var turns_label: Label = %TurnsLabel
+@onready var turns_label: Label = %TurnsLabel # C731a
 @onready var message_label: Label = %MessageLabel
 
 
 func _ready() -> void:  # C641a _ready()
+    # C742
+    # Initialises the game by connecting the card-flipped and restart
+    # button signals, then starts a new game.
     board.card_flipped.connect(_on_card_flipped)
     %RestartButton.pressed.connect(start_new_game) # C633a %RestartButton
     start_new_game() # C625a
@@ -32,7 +30,7 @@ func _ready() -> void:  # C641a _ready()
 
 func start_new_game() -> void:
     score = 0 # C614a
-    turns = 0
+    turns = 0 # C612c 0
     first_card = null
     second_card = null
     is_busy = false
@@ -45,6 +43,9 @@ func start_new_game() -> void:
         return
 
     pairs_to_find = total_cards / 2 # C612a /
+    # C732
+    # Loads the available card data from the selected CSV file and creates
+    # a deck containing the number of pairs required for the current board.
     var all_cards := Deck.load_csv(deck_path) # C644a CSV
     var deck := Deck.build(all_cards, pairs_to_find)
     pairs_to_find = deck.size() / 2
@@ -78,15 +79,14 @@ func _on_card_flipped(card: Card) -> void:
 func _handle_match() -> void:
     first_card.mark_matched()
     second_card.mark_matched()
-    score += 1
+    score += 1  # C612c +=
     _clear_selection()
 
 
 func _handle_mismatch() -> void:
     is_busy = true
     await get_tree().create_timer(flip_back_delay).timeout
-    # The board may have been rebuilt while we were waiting.
-    if is_instance_valid(first_card):
+    if is_instance_valid(first_card): # C626a if 
         first_card.flip_down()
     if is_instance_valid(second_card):
         second_card.flip_down()
@@ -100,10 +100,10 @@ func _clear_selection() -> void:
 
 
 func _check_for_win() -> void:
-    if pairs_to_find > 0 and score >= pairs_to_find: # C626a if
+    if pairs_to_find > 0 and score >= pairs_to_find: # C626c >=
         message_label.text = "All pairs found in %d turns!" % turns # C613a "All pairs found in %d turns!"
 
 
 func update_labels() -> void:
-    score_label.text = "Score: %d" % score
+    score_label.text = "Score: %d" % score # C613c "Score: %d"
     turns_label.text = "Turns Taken: %d" % turns
