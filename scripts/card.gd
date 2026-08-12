@@ -1,19 +1,19 @@
-class_name Card # C741a
-extends Button # C656a
+class_name Card
+extends Button
 
 signal flipped(card: Card)
 
 var pair_id := ""
 
-var is_face_up := false # C721a
+var is_face_up := false
 var is_matched := false
 
-@onready var word_label: Label = $Face/Word # C731a
+@onready var word_label: Label = $Face/Word
 @onready var picture: TextureRect = $Face/Picture
 @onready var back: Panel = $Back
 
 
-func _ready() -> void: # C654a
+func _ready() -> void:
     pressed.connect(_on_pressed)
     flip_down()
 

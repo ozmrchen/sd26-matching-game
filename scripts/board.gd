@@ -9,24 +9,15 @@ signal card_flipped(card: Card)
 func build(deck: Array, column_count: int) -> void:
     columns = maxi(1, column_count)
     clear()
-# C744
-# Iterates through every deck entry and creates a corresponding
-# card object for the game board.
-    for entry in deck: # C632a
-        var card: Card = card_scene.instantiate() #C652a
+    for entry in deck:
+        var card: Card = card_scene.instantiate()
         card.custom_minimum_size = card_size
         add_child(card)
-        # C743
-        # Passes the pair identifier, text and image data from the deck
-        # record into the card object.
         card.setup(entry["pair"], entry["text"], entry["image"])
         card.flipped.connect(_on_card_flipped)
 
 
 func clear() -> void:
-    # C744
-    # Loops through all existing child nodes and removes them from
-    # the board.
     for child in get_children():
         child.queue_free()
         remove_child(child)
