@@ -1,19 +1,10 @@
-## The solution uses integers, strings, booleans, arrays, dictionaries and Card objects.
-## Card information is loaded from an external CSV data source. # C657a
 class_name Deck
 extends RefCounted
 
-## Integers are used for quantities such as pair counts, strings store card text and IDs,
-## booleans store card states, arrays store collections of cards, dictionaries store related
-## card information, and the CSV provides editable external card data. # C658a
 
-## The CSV is used as an external data source so card content can be changed without modifying the game logic. # C645a
-static func load_csv(path: String) -> Array: # C741a
-    # C645a ## CSV is used because the teacher can add, remove or change vocabulary without changing the game's code. 
-    # CSV has rows and in each row has fields.
-    var cards: Array = [] # C638a Array
-    ## An array of dictionaries is used so each card's pair, text and image data stays together,
-    ## avoiding the need to maintain separate parallel arrays.
+
+static func load_csv(path: String) -> Array:
+    var cards: Array = []
 # C723a
 # Checks whether the specified CSV file exists before attempting
 # to open and read the file.
@@ -41,12 +32,9 @@ static func load_csv(path: String) -> Array: # C741a
         if row.size() < 2:
             continue
         var pair := row[0].strip_edges()
-        # C723a
-        # Checks that the pair value exists and is not a comment before
-        # adding the card data to the cards collection.
         if pair == "" or pair.begins_with("#"):
             continue
-        cards.append({ # C636a Dictionary
+        cards.append({ 
             "pair": pair,
             "text": row[1].strip_edges(),
             "image": row[2].strip_edges() if row.size() > 2 else "",
