@@ -6,10 +6,10 @@ uid="uid://dq34ftl1a3wai"
 
 [deps]
 
-files=["res://decks/spanish.text.translation", "res://decks/spanish.en.translation"]
+files=["res://decks/spanish.text.translation"]
 
 source_file="res://decks/chinese.csv"
-dest_files=["res://decks/spanish.text.translation", "res://decks/spanish.en.translation"]
+dest_files=["res://decks/spanish.text.translation"]
 
 [params]
 
