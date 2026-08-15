@@ -25,6 +25,7 @@ func setup(id: String, text: String, image_path: String) -> void:
     word_label.visible = text != ""
 
     var has_image := image_path != "" and ResourceLoader.exists(image_path)
+    ## C723b: Checks that the image resource exists before loading it.
     if has_image:
         picture.texture = load(image_path)
     picture.visible = has_image
@@ -46,6 +47,8 @@ func mark_matched() -> void:
 
 
 func _on_pressed() -> void:
+    ## C745b: Validation before processing
+    ## Rejects input if already face-up or already matched.
     if is_face_up or is_matched:
         return
     flipped.emit(self)

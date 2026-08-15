@@ -20,16 +20,19 @@ static func load_csv(path: String) -> Array:
 
     var header := file.get_csv_line()
     if header.size() < 2:
+    ## C735:
+    ## Validates CSV data using existence and completeness checks
+    ## before it is used to create cards.
         push_error("%s does not look like a deck file (expected a pair,text,image header)" % path)
         return cards
-# C741a
-    # Repeatedly reads CSV rows until all available card data has been processed.
     while not file.eof_reached():
         var row := file.get_csv_line()
         # C743a
         # The row data is checked before its values are accessed so that
         # incomplete rows do not create invalid card records.
         if row.size() < 2:
+            # C743:
+            # Skips incomplete CSV rows to maintain data completeness.
             continue
         var pair := row[0].strip_edges()
         if pair == "" or pair.begins_with("#"):

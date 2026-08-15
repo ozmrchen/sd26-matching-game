@@ -7,7 +7,9 @@ signal card_flipped(card: Card)
 @export var card_size := Vector2(150, 140)
 
 func build(deck: Array, column_count: int) -> void:
-    columns = maxi(1, column_count)
+    ## C725b : Range validation
+    ## Ensures column count is never less than 1 — prevents invalid layout.
+    columns = maxi(1, column_count)# C725 Ensures the column count is at least 1.
     clear()
     for entry in deck:
         var card: Card = card_scene.instantiate()
@@ -32,7 +34,7 @@ func clear() -> void:
 func cards() -> Array[Card]: 
     var found: Array[Card] = []
     for child in get_children():
-        if child is Card:
+        if child is Card: # C724a — type check: only Card nodes are counted
             found.append(child)
     return found
 

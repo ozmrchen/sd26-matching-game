@@ -25,12 +25,10 @@ var is_busy := false
 @onready var board: Board = %Board 
 @onready var score_label: Label = %ScoreLabel 
 @onready var turns_label: Label = %TurnsLabel 
-@onready var message_label: Label = %MessageLabel
+@onready var message_label: Label = %MessageLabel ## C731: Connects game signals and button input to game functions.
 
 
 func _ready() -> void:  
-    ## C731:
-    ## Connects game signals and button input to game functions.
     board.card_flipped.connect(_on_card_flipped)
     %RestartButton.pressed.connect(start_new_game)
     start_new_game()
@@ -38,7 +36,7 @@ func _ready() -> void:
 
 func start_new_game() -> void:
     ## C733:
-    ## Resets the game, loads the CSV data, and builds the deck.
+    ## "Integer is appropriate because score is counted using whole numbers"
     score = 0 
     turns = 0 
     first_card = null
@@ -48,9 +46,7 @@ func start_new_game() -> void:
 
     
     var total_cards := rows * columns
-    ## C713:
-    ## Checks that the board can be filled with complete pairs.
-    if total_cards % 2 != 0: 
+    if total_cards % 2 != 0:  ## C753: Checks that the board size is reasonable and can form pairs.
         push_error("A %dx%d board has %d squares, which cannot be filled with pairs"
             % [rows, columns, total_cards]) 
         return
@@ -60,7 +56,7 @@ func start_new_game() -> void:
     ## Loads card data from the CSV file and creates the deck.
     var all_cards := Deck.load_csv(deck_path)
     var deck := Deck.build(all_cards, pairs_to_find)
-    ## C723:
+    ## C723a:
     ## Uses the loaded data to set the number of pairs in the game.
     pairs_to_find = deck.size() / 2
 
@@ -70,9 +66,6 @@ func start_new_game() -> void:
 
 
 func _on_card_flipped(card: Card) -> void:
-    ## C734:
-    ## Early returns prevent invalid card selections
-    ## and make the code easier to maintain.
     if is_busy or card.is_face_up or card.is_matched: 
         return
 
@@ -96,7 +89,8 @@ func _on_card_flipped(card: Card) -> void:
 
 func _handle_match() -> void:
     ## C742:
-    ## Uses a separate function to handle successful matches.
+    ## Uses a separate function so match and mismatch handling
+    ## follow the same structure and the main function stays clear.
     first_card.mark_matched()
     second_card.mark_matched()
     score += 1 
@@ -108,7 +102,7 @@ func _handle_mismatch() -> void:
     ## Uses the selected card data to reset an unsuccessful match.
     is_busy = true
     await get_tree().create_timer(flip_back_delay).timeout
-    if is_instance_valid(first_card):
+    if is_instance_valid(first_card): # C734: The board may have been rebuilt while we were waiting
         first_card.flip_down()
     if is_instance_valid(second_card):
         second_card.flip_down()
@@ -124,15 +118,10 @@ func _clear_selection() -> void:
 
 
 func _check_for_win() -> void:
-    ## C751:
-    ## Clear names such as score and pairs_to_find
-    ## make the win condition easy to understand.
     if pairs_to_find > 0 and score >= pairs_to_find: 
         message_label.text = "All pairs found in %d turns!" % turns
 
 
 func update_labels() -> void:
-    ## C753:
-    ## Displays the current score and number of turns to the player.
     score_label.text = "Score: %d" % score
     turns_label.text = "Turns Taken: %d" % turns
