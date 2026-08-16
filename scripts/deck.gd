@@ -5,14 +5,11 @@ extends RefCounted
 
 static func load_csv(path: String) -> Array:
     var cards: Array = []
-# C723a
-# Checks whether the specified CSV file exists before attempting
-# to open and read the file.
     if not FileAccess.file_exists(path):
         push_error("Deck file not found: %s" % path)
         return cards
 
-    var file := FileAccess.open(path, FileAccess.READ) # C644a FileAccess
+    var file := FileAccess.open(path, FileAccess.READ)
     if file == null:
         push_error("Could not open %s (error %d)" % [path, FileAccess.get_open_error()])
         return cards
@@ -20,19 +17,11 @@ static func load_csv(path: String) -> Array:
 
     var header := file.get_csv_line()
     if header.size() < 2:
-    ## C735:
-    ## Validates CSV data using existence and completeness checks
-    ## before it is used to create cards.
         push_error("%s does not look like a deck file (expected a pair,text,image header)" % path)
         return cards
     while not file.eof_reached():
         var row := file.get_csv_line()
-        # C743a
-        # The row data is checked before its values are accessed so that
-        # incomplete rows do not create invalid card records.
         if row.size() < 2:
-            # C743:
-            # Skips incomplete CSV rows to maintain data completeness.
             continue
         var pair := row[0].strip_edges()
         if pair == "" or pair.begins_with("#"):
@@ -55,9 +44,6 @@ static func build(cards: Array, pairs_needed: int) -> Array:
         groups[key].append(card)
 
     var keys := groups.keys()
-    # C744a
-    # The shuffle operation randomises the order of available pair keys
-    # so that different pairs can be selected for each game.
     keys.shuffle()
 
     if keys.size() < pairs_needed:

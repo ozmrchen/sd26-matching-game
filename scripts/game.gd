@@ -1,10 +1,5 @@
 extends Control 
-## C711 — naming conventions in this project:
-## variables and functions snake_case; constants UPPER_SNAKE_CASE;
-## classes and nodes PascalCase; signals snake_case, past tense
 
-## C712: chinese-english matching game: matching chinese and english word,
-## get score feedback and have a clear homepage.
 
 const DEFAULT_FLIP_DELAY := 1.2 
 
@@ -25,7 +20,7 @@ var is_busy := false
 @onready var board: Board = %Board 
 @onready var score_label: Label = %ScoreLabel 
 @onready var turns_label: Label = %TurnsLabel 
-@onready var message_label: Label = %MessageLabel ## C731: Connects game signals and button input to game functions.
+@onready var message_label: Label = %MessageLabel
 
 
 func _ready() -> void:  
@@ -35,8 +30,6 @@ func _ready() -> void:
 
 
 func start_new_game() -> void:
-    ## C733:
-    ## "Integer is appropriate because score is counted using whole numbers"
     score = 0 
     turns = 0 
     first_card = null
@@ -46,18 +39,14 @@ func start_new_game() -> void:
 
     
     var total_cards := rows * columns
-    if total_cards % 2 != 0:  ## C753: Checks that the board size is reasonable and can form pairs.
+    if total_cards % 2 != 0:
         push_error("A %dx%d board has %d squares, which cannot be filled with pairs"
             % [rows, columns, total_cards]) 
         return
 
     pairs_to_find = total_cards / 2
-    ## C732:
-    ## Loads card data from the CSV file and creates the deck.
     var all_cards := Deck.load_csv(deck_path)
     var deck := Deck.build(all_cards, pairs_to_find)
-    ## C723a:
-    ## Uses the loaded data to set the number of pairs in the game.
     pairs_to_find = deck.size() / 2
 
 
@@ -88,9 +77,6 @@ func _on_card_flipped(card: Card) -> void:
 
 
 func _handle_match() -> void:
-    ## C742:
-    ## Uses a separate function so match and mismatch handling
-    ## follow the same structure and the main function stays clear.
     first_card.mark_matched()
     second_card.mark_matched()
     score += 1 
@@ -98,11 +84,9 @@ func _handle_match() -> void:
 
 
 func _handle_mismatch() -> void:
-    ## C743:
-    ## Uses the selected card data to reset an unsuccessful match.
     is_busy = true
     await get_tree().create_timer(flip_back_delay).timeout
-    if is_instance_valid(first_card): # C734: The board may have been rebuilt while we were waiting
+    if is_instance_valid(first_card):
         first_card.flip_down()
     if is_instance_valid(second_card):
         second_card.flip_down()
@@ -111,8 +95,6 @@ func _handle_mismatch() -> void:
 
 
 func _clear_selection() -> void:
-    ## C744:
-    ## Clears the selected cards after each attempt.
     first_card = null
     second_card = null
 
