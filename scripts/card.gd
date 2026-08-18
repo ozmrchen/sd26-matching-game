@@ -14,38 +14,38 @@ var is_matched := false
 
 
 func _ready() -> void: 
-    pressed.connect(_on_pressed)
-    flip_down()
+	pressed.connect(_on_pressed)
+	flip_down()
 
 
 func setup(id: String, text: String, image_path: String) -> void:
-    pair_id = id
+	pair_id = id
 
-    word_label.text = text
-    word_label.visible = text != ""
+	word_label.text = text
+	word_label.visible = text != ""
 
-    var has_image := image_path != "" and ResourceLoader.exists(image_path)
-    if has_image:
-        picture.texture = load(image_path)
-    picture.visible = has_image
-
-
-func flip_up() -> void:
-    is_face_up = true
-    back.hide()
+	var has_image := image_path != "" and ResourceLoader.exists(image_path)
+	if has_image:
+		picture.texture = load(image_path)
+	picture.visible = has_image
 
 
-func flip_down() -> void:
-    is_face_up = false
-    back.show()
+func flip_up() -> void: # C741
+	is_face_up = true
+	back.hide()
 
 
-func mark_matched() -> void:
-    is_matched = true
-    disabled = true
+func flip_down() -> void:# C741
+	is_face_up = false
+	back.show()
 
 
-func _on_pressed() -> void:
-    if is_face_up or is_matched:
-        return
-    flipped.emit(self)
+func mark_matched() -> void:# C741
+	is_matched = true
+	disabled = true
+
+
+func _on_pressed() -> void: # C745 validation before processing
+	if is_face_up or is_matched:
+		return
+	flipped.emit(self)

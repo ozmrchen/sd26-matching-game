@@ -3,58 +3,59 @@ extends RefCounted
 
 
 
-static func load_csv(path: String) -> Array:
-    var cards: Array = []
-    if not FileAccess.file_exists(path):
-        push_error("Deck file not found: %s" % path)
-        return cards
+static func load_csv(path: String) -> Array: # C743 card data loaded from CSV file and use it make the chinese and english word cards.
+	# C723 check CSV files exists before to open and read.
+	var cards: Array = [] # C733 put data into array
+	if not FileAccess.file_exists(path):
+		push_error("Deck file not found: %s" % path)
+		return cards
 
-    var file := FileAccess.open(path, FileAccess.READ)
-    if file == null:
-        push_error("Could not open %s (error %d)" % [path, FileAccess.get_open_error()])
-        return cards
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		push_error("Could not open %s (error %d)" % [path, FileAccess.get_open_error()])
+		return cards
 
 
-    var header := file.get_csv_line()
-    if header.size() < 2:
-        push_error("%s does not look like a deck file (expected a pair,text,image header)" % path)
-        return cards
-    while not file.eof_reached():
-        var row := file.get_csv_line()
-        if row.size() < 2:
-            continue
-        var pair := row[0].strip_edges()
-        if pair == "" or pair.begins_with("#"):
-            continue
-        cards.append({ 
-            "pair": pair,
-            "text": row[1].strip_edges(),
-            "image": row[2].strip_edges() if row.size() > 2 else "",
-        })
+	var header := file.get_csv_line()
+	if header.size() < 2:
+		push_error("%s does not look like a deck file (expected a pair,text,image header)" % path)
+		return cards
+	while not file.eof_reached():
+		var row := file.get_csv_line()
+		if row.size() < 2:
+			continue
+		var pair := row[0].strip_edges()
+		if pair == "" or pair.begins_with("#"):
+			continue
+		cards.append({  # C733 put data in a dictionary
+			"pair": pair,
+			"text": row[1].strip_edges(),
+			"image": row[2].strip_edges() if row.size() > 2 else "",
+		})
 
-    return cards
+	return cards
 
 
 static func build(cards: Array, pairs_needed: int) -> Array:
-    var groups := {}
-    for card in cards:
-        var key: String = card["pair"]
-        if not groups.has(key):
-            groups[key] = []
-        groups[key].append(card)
+	var groups := {}
+	for card in cards:
+		var key: String = card["pair"]
+		if not groups.has(key):
+			groups[key] = []
+		groups[key].append(card)
 
-    var keys := groups.keys()
-    keys.shuffle()
+	var keys := groups.keys()
+	keys.shuffle()
 
-    if keys.size() < pairs_needed:
-        push_error("Deck has %d pair(s) but the board needs %d" % [keys.size(), pairs_needed])
-        pairs_needed = keys.size()
+	if keys.size() < pairs_needed:
+		push_error("Deck has %d pair(s) but the board needs %d" % [keys.size(), pairs_needed])
+		pairs_needed = keys.size()
 
-    var deck: Array = []
-    for i in range(pairs_needed):
-        var group: Array = groups[keys[i]]
-        deck.append(group[0])
-        deck.append(group[1] if group.size() > 1 else group[0])
+	var deck: Array = []
+	for i in range(pairs_needed):
+		var group: Array = groups[keys[i]]
+		deck.append(group[0])
+		deck.append(group[1] if group.size() > 1 else group[0])
 
-    deck.shuffle()
-    return deck
+	deck.shuffle()
+	return deck
